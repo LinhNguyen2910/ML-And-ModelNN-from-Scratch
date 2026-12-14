@@ -1,6 +1,6 @@
 ## Learning Approach
 
-The Machine Learning algorithms in this project are implemented from scratch using Python and NumPy.
+The Machine Learning algorithms in this project are implemented from scratch using Python , NumPy and Torch.
 
 Scikit-learn is used only for data preprocessing and dataset preparation, including:
 

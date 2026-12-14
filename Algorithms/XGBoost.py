@@ -1,9 +1,7 @@
-
 import numpy as np
 import pandas as pd
 from sklearn.datasets import load_breast_cancer
 from sklearn.model_selection import train_test_split
-
 
 class Node:
     def __init__(self, feature=None, threshold=None, left=None, right=None, value=None):
@@ -154,7 +152,7 @@ class XGBoost:
 
         return self
 
-    def predict_proba(self, X):
+    def predict_prob(self, X):
         raw_predictions = np.full(len(X), self.base_score)
 
         for tree in self.trees:
@@ -163,7 +161,7 @@ class XGBoost:
         return self.sigmoid(raw_predictions)
 
     def predict(self, X):
-        probabilities = self.predict_proba(X)
+        probabilities = self.predict_prob(X)
         return (probabilities >= 0.5).astype(int)
 
 
@@ -180,7 +178,7 @@ def main():
     model.fit(X_train, y_train)
 
     y_predict = model.predict(X_test)
-    probabilities = model.predict_proba(X_test)
+    probabilities = model.predict_prob(X_test)
 
     acc = np.mean(y_predict == y_test)
     print(f"Độ chính xác (Accuracy): {acc * 100:.2f}%\n")
